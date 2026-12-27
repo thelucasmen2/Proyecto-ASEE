@@ -36,7 +36,7 @@ class ArtistDetail(BaseModel):
     artist: Artist
     songs: List[Song] = Field(description="Canciones del artista.")
     recommendations: List[Artist] = Field(description="Artistas similares (C7).")
-    __properties: ClassVar[List[str]] = ["artist", "songs", "recommendations"]
+    _properties: ClassVar[List[str]] = ["artist", "songs", "recommendations"]
 
     model_config = {
         "populate_by_name": True,
