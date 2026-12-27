@@ -37,7 +37,7 @@ class EventoCreadoData(BaseModel):
     var_date: date = Field(description="Fecha de inicio del evento.", alias="date")
     end_date: Optional[date] = Field(default=None, description="Fecha de fin del evento.")
     status: StrictStr = Field(description="Siempre `draft`: el evento acaba de crearse (ADR-16).")
-    __properties: ClassVar[List[str]] = ["event_id", "name", "date", "end_date", "status"]
+    _properties: ClassVar[List[str]] = ["event_id", "name", "date", "end_date", "status"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
