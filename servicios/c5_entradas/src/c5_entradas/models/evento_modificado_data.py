@@ -38,7 +38,7 @@ class EventoModificadoData(BaseModel):
     end_date: Optional[date] = Field(default=None, description="Fecha de fin del evento.")
     location: StrictStr = Field(description="Lugar de celebración.")
     status: StrictStr = Field(description="Estado del evento tras el cambio.")
-    __properties: ClassVar[List[str]] = ["event_id", "name", "date", "end_date", "location", "status"]
+    _properties: ClassVar[List[str]] = ["event_id", "name", "date", "end_date", "location", "status"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
