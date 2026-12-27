@@ -39,7 +39,7 @@ class Artist(BaseModel):
     image: Optional[StrictStr] = Field(default=None, description="URL de la imagen que se muestra en la web.")
     spotify_id: Optional[StrictStr] = Field(default=None, description="Identificador del artista en Spotify, para enlazar su perfil.")
     num_songs: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Número de canciones del artista en el catálogo.")
-    __properties: ClassVar[List[str]] = ["artist_id", "name", "musicgenre", "description", "image", "spotify_id", "num_songs"]
+    _properties: ClassVar[List[str]] = ["artist_id", "name", "musicgenre", "description", "image", "spotify_id", "num_songs"]
 
     model_config = {
         "populate_by_name": True,
