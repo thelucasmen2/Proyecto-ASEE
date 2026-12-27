@@ -35,7 +35,7 @@ class Error(BaseModel):
     code: StrictStr = Field(description="Código de error estable, útil para el cliente.")
     error: StrictStr = Field(description="Mensaje legible para una persona.")
     details: Optional[Dict[str, Any]] = Field(default=None, description="Información adicional (p. ej. campos no válidos).")
-    __properties: ClassVar[List[str]] = ["success", "code", "error", "details"]
+    _properties: ClassVar[List[str]] = ["success", "code", "error", "details"]
 
     model_config = {
         "populate_by_name": True,
